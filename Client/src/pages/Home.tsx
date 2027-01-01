@@ -1,4 +1,3 @@
-
 type HeroSection = {
   model: string;
   eyebrow: string;
@@ -11,7 +10,7 @@ const heroSections: HeroSection[] = [
     model: "NEW iX",
     eyebrow: "The",
     image:
-      "https://bmw.scene7.com/is/image/BMW/iX:3to1?fmt=webp&wid=2060&hei=853",
+      "https://bmw.scene7.com/is/image/BMW/iX:3to1?fmt=webp&wid=2560&hei=853",
     href: "/ix.html",
   },
   {
@@ -45,18 +44,18 @@ const quickLinks = [
 
 function ModelHero({ section }: { section: HeroSection }) {
   return (
-    <section className="relative isolate flex h-[clamp(400px,52vw,620px)] w-full items-end overflow-hidden px-6 pb-10 pt-20 text-white sm:px-10 sm:pb-14 lg:px-16">
+    <section className="relative isolate flex w-full flex-col overflow-hidden text-white md:aspect-[3/1] md:justify-end">
       <img
         src={section.image}
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+        className="block aspect-[3/1] w-full object-cover object-center md:absolute md:inset-0 md:-z-20 md:h-full"
       />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/60 via-black/15 to-transparent" />
+      <div className="absolute inset-0 -z-10 hidden md:block bg-gradient-to-r from-black/60 via-black/15 to-transparent" />
 
-      <div className="w-full max-w-2xl">
+      <div className="w-full max-w-2xl px-6 py-6 sm:px-10 lg:px-16 lg:pb-14">
         <p className="text-base font-light sm:text-xl">{section.eyebrow}</p>
-        <h1 className="mt-1 text-4xl font-semibold tracking-wide sm:text-5xl lg:text-6xl">
+        <h1 className="mt-1 text-3xl font-semibold tracking-wide sm:text-4xl lg:text-6xl">
           {section.model}
         </h1>
         <a
@@ -117,10 +116,10 @@ export default function Home() {
 
       <main className="w-full">
         <ModelHero section={heroSections[0]} />
-        <ModelSeparator />
+        {/* <ModelSeparator /> */}
 
         <QuickLinks />
-        <ModelSeparator />
+        {/* <ModelSeparator /> */}
 
         {heroSections.slice(1).map((section) => (
           <div key={section.model}>
