@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import bmwLogo from "../../assets/images/bmwlogo.png";
 
 
 type NavLink = {
@@ -94,7 +95,7 @@ export default function Navbar() {
       >
         <a href="/" aria-label="BMW home" className="shrink-0">
           <img
-            src="/src/assets/images/bmwlogo.png"
+            src={bmwLogo}
             alt="BMW"
             className="h-11 w-11 object-contain"
           />
